@@ -3,10 +3,22 @@
     <style name="Theme.SUVIA" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/suvia_primary</item>
         <item name="colorOnPrimary">@color/suvia_on_primary</item>
+        <item name="colorPrimaryContainer">@color/suvia_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/suvia_on_primary_container</item>
+
         <item name="colorSecondary">@color/suvia_secondary</item>
         <item name="colorOnSecondary">@color/suvia_on_secondary</item>
+
         <item name="android:windowBackground">@color/suvia_background</item>
         <item name="colorSurface">@color/suvia_surface</item>
-        <item name="colorOnSurface">@color/suvia_on_surface</item>
+        <item name="colorOnSurface">@color/suvia_text_primary</item>
+        <item name="colorSurfaceVariant">@color/suvia_surface_variant</item>
+        <item name="colorOutline">@color/suvia_outline</item>
+
+        <item name="android:statusBarColor">@color/suvia_primary</item>
+        <item name="android:navigationBarColor">@color/suvia_surface</item>
+        <item name="materialCardViewStyle">@style/Widget.SUVIA.Card</item>
+        <item name="materialButtonStyle">@style/Widget.SUVIA.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SUVIA.Button.Outlined</item>
     </style>
 </resources>

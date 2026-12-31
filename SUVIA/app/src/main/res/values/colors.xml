@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Light theme palette -->
-    <color name="suvia_primary">#1B4D5C</color>
+    <!-- Dark Green, Cream & White (Light Theme) -->
+    <color name="suvia_primary">#1B5E3A</color>
+    <color name="suvia_primary_variant">#14472C</color>
     <color name="suvia_on_primary">#FFFFFF</color>
-    <color name="suvia_secondary">#C2782E</color>
-    <color name="suvia_on_secondary">#FFFFFF</color>
-    <color name="suvia_background">#FBF8F3</color>
-    <color name="suvia_surface">#FFFFFF</color>
-    <color name="suvia_on_surface">#1E2428</color>
+    <color name="suvia_primary_container">#DCECE2</color>
+    <color name="suvia_on_primary_container">#103521</color>
 
-    <!-- Dark theme palette -->
-    <color name="suvia_primary_dark">#7CC4D4</color>
-    <color name="suvia_on_primary_dark">#0D2A33</color>
-    <color name="suvia_secondary_dark">#E8B06E</color>
-    <color name="suvia_on_secondary_dark">#3B2306</color>
-    <color name="suvia_background_dark">#121619</color>
-    <color name="suvia_surface_dark">#1B2227</color>
-    <color name="suvia_on_surface_dark">#ECEFF1</color>
+    <color name="suvia_secondary">#2E7D52</color>
+    <color name="suvia_on_secondary">#FFFFFF</color>
+
+    <color name="suvia_background">#FAF6EE</color>
+    <color name="suvia_surface">#FFFFFF</color>
+    <color name="suvia_surface_variant">#F2ECE0</color>
+    <color name="suvia_outline">#D6CFC0</color>
+
+    <color name="suvia_text_primary">#18241D</color>
+    <color name="suvia_text_secondary">#4F6156</color>
+
+    <!-- Dark Mode Counterpart -->
+    <color name="suvia_primary_dark">#88C9A1</color>
+    <color name="suvia_on_primary_dark">#0D2B1B</color>
+    <color name="suvia_primary_container_dark">#1F4731</color>
+    <color name="suvia_on_primary_container_dark">#D4EDE0</color>
+    <color name="suvia_secondary_dark">#A9D8BB</color>
+    <color name="suvia_on_secondary_dark">#123020</color>
+
+    <color name="suvia_background_dark">#101713</color>
+    <color name="suvia_surface_dark">#19231D</color>
+    <color name="suvia_surface_variant_dark">#222F27</color>
+    <color name="suvia_outline_dark">#34463B</color>
+
+    <color name="suvia_text_primary_dark">#E9F2EC</color>
+    <color name="suvia_text_secondary_dark">#B0C2B7</color>
 </resources>

@@ -3,10 +3,22 @@
     <style name="Theme.SUVIA" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/suvia_primary_dark</item>
         <item name="colorOnPrimary">@color/suvia_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/suvia_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/suvia_on_primary_container_dark</item>
+
         <item name="colorSecondary">@color/suvia_secondary_dark</item>
         <item name="colorOnSecondary">@color/suvia_on_secondary_dark</item>
+
         <item name="android:windowBackground">@color/suvia_background_dark</item>
         <item name="colorSurface">@color/suvia_surface_dark</item>
-        <item name="colorOnSurface">@color/suvia_on_surface_dark</item>
+        <item name="colorOnSurface">@color/suvia_text_primary_dark</item>
+        <item name="colorSurfaceVariant">@color/suvia_surface_variant_dark</item>
+        <item name="colorOutline">@color/suvia_outline_dark</item>
+
+        <item name="android:statusBarColor">@color/suvia_background_dark</item>
+        <item name="android:navigationBarColor">@color/suvia_surface_dark</item>
+        <item name="materialCardViewStyle">@style/Widget.SUVIA.Card</item>
+        <item name="materialButtonStyle">@style/Widget.SUVIA.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SUVIA.Button.Outlined</item>
     </style>
 </resources>
