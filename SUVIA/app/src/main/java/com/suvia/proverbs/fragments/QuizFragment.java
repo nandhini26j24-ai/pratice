@@ -108,6 +108,7 @@ public class QuizFragment extends Fragment {
             }
         });
 
+        view.findViewById(R.id.btn_quiz_restart).setOnClickListener(v -> startNewRound());
         view.findViewById(R.id.btn_play_again).setOnClickListener(v -> startNewRound());
 
         startNewRound();
