@@ -31,5 +31,10 @@
     <string name="cat_friendship">Friendship</string>
     <string name="cat_family">Family</string>
     <string name="cat_education">Education</string>
-    <string name="msg_settings_coming_soon">Settings screen will be connected soon.</string>
+    <string name="setting_dark_mode">Dark Mode</string>
+    <string name="setting_dark_mode_desc">Switch between light cream and dark green theme</string>
+    <string name="setting_about">About SUVIA</string>
+    <string name="setting_about_desc">SUVIA v1.0.0 — Offline Tamil &amp; English Proverb Learning</string>
+    <string name="browse_filter_category">Category: %1$s</string>
+    <string name="browse_filter_search">Search: %1$s</string>
 </resources>

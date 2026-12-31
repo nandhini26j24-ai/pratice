@@ -1,9 +1,12 @@
 package com.suvia.proverbs.activities;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -19,17 +22,32 @@ import com.suvia.proverbs.fragments.QuizFragment;
  */
 public class MainActivity extends AppCompatActivity {
 
+    private static final String PREFS_NAME = "suvia_prefs";
+    private static final String KEY_DARK_MODE = "dark_mode";
+
     private MaterialToolbar toolbar;
+    private BottomNavigationView bottomNav;
+    private boolean ignoreNextNavCallback = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        boolean isDark = prefs.getBoolean(KEY_DARK_MODE, false);
+        AppCompatDelegate.setDefaultNightMode(
+                isDark ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO
+        );
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         toolbar = findViewById(R.id.top_app_bar);
-        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        bottomNav = findViewById(R.id.bottom_navigation);
 
         bottomNav.setOnItemSelectedListener(item -> {
+            if (ignoreNextNavCallback) {
+                ignoreNextNavCallback = false;
+                return true;
+            }
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 switchFragment(new HomeFragment(), getString(R.string.app_name));
@@ -50,6 +68,23 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
         }
+    }
+
+    /**
+     * Switches to the Browse tab and optionally passes a category or search query.
+     */
+    public void openBrowse(@Nullable String category, @Nullable String query) {
+        BrowseFragment fragment = BrowseFragment.newInstance(category, query);
+        ignoreNextNavCallback = true;
+        bottomNav.setSelectedItemId(R.id.nav_browse);
+        switchFragment(fragment, getString(R.string.title_browse));
+    }
+
+    /**
+     * Switches to any bottom navigation tab by menu item ID.
+     */
+    public void openTab(int menuItemId) {
+        bottomNav.setSelectedItemId(menuItemId);
     }
 
     private void switchFragment(@NonNull Fragment fragment, @NonNull String title) {
