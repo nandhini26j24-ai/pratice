@@ -91,10 +91,13 @@
 
         <!-- Daily Proverb Card -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_daily_proverb"
             style="@style/Widget.SUVIA.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp">
+            android:layout_marginTop="18dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -115,6 +118,14 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/placeholder_tamil_proverb"
                     android:textAppearance="@style/TextAppearance.SUVIA.TamilLarge" />
+
+                <TextView
+                    android:id="@+id/tv_daily_transliteration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="@style/TextAppearance.SUVIA.EnglishSecondary"
+                    android:textStyle="italic" />
 
                 <TextView
                     android:id="@+id/tv_daily_english"

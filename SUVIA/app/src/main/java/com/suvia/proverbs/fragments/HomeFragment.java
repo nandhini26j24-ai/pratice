@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,13 +18,20 @@ import com.google.android.material.chip.ChipGroup;
 import com.suvia.proverbs.R;
 import com.suvia.proverbs.activities.CategoriesActivity;
 import com.suvia.proverbs.activities.MainActivity;
+import com.suvia.proverbs.activities.ProverbDetailActivity;
 import com.suvia.proverbs.activities.SettingsActivity;
+import com.suvia.proverbs.database.SuviaDbHelper;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.utils.DailyProverbManager;
 
 /**
- * Home screen showing the daily proverb, search bar, category chips,
- * and quick-action cards connected to their corresponding screens.
+ * Home screen showing the Proverb of the Day (kept constant per calendar day),
+ * search bar, category chips, and quick-action cards connected to their screens.
  */
 public class HomeFragment extends Fragment {
+
+    private SuviaDbHelper dbHelper;
+    private Proverb dailyProverb;
 
     @Nullable
     @Override
@@ -38,6 +46,25 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         MainActivity mainActivity = (MainActivity) requireActivity();
+        dbHelper = new SuviaDbHelper(requireContext());
+
+        // Bind Proverb of the Day from SQLite / DailyProverbManager
+        dailyProverb = DailyProverbManager.getDailyProverb(requireContext(), dbHelper);
+        if (dailyProverb != null) {
+            TextView tamilView = view.findViewById(R.id.tv_daily_tamil);
+            TextView translitView = view.findViewById(R.id.tv_daily_transliteration);
+            TextView englishView = view.findViewById(R.id.tv_daily_english);
+
+            tamilView.setText(dailyProverb.getTamilText());
+            translitView.setText(dailyProverb.getTransliteration());
+            englishView.setText(dailyProverb.getEnglishText());
+
+            view.findViewById(R.id.card_daily_proverb).setOnClickListener(v -> {
+                Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+                intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, dailyProverb.getId());
+                startActivity(intent);
+            });
+        }
 
         // Search input submits to Browse screen with query
         EditText searchInput = view.findViewById(R.id.et_home_search);
@@ -86,5 +113,13 @@ public class HomeFragment extends Fragment {
 
         view.findViewById(R.id.card_action_settings).setOnClickListener(openSettings);
         view.findViewById(R.id.btn_home_settings_icon).setOnClickListener(openSettings);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (dbHelper != null) {
+            dbHelper.close();
+        }
     }
 }
