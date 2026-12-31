@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.quiz;
+package com.suvia.proverbs.fragments;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

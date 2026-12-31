@@ -1,4 +1,4 @@
-package com.suvia.proverbs;
+package com.suvia.proverbs.activities;
 
 import android.os.Bundle;
 
@@ -8,11 +8,15 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.suvia.proverbs.ui.browse.BrowseFragment;
-import com.suvia.proverbs.ui.favorites.FavoritesFragment;
-import com.suvia.proverbs.ui.home.HomeFragment;
-import com.suvia.proverbs.ui.quiz.QuizFragment;
+import com.suvia.proverbs.R;
+import com.suvia.proverbs.fragments.BrowseFragment;
+import com.suvia.proverbs.fragments.FavoritesFragment;
+import com.suvia.proverbs.fragments.HomeFragment;
+import com.suvia.proverbs.fragments.QuizFragment;
 
+/**
+ * Main entry activity hosting the top toolbar, fragment container, and bottom navigation.
+ */
 public class MainActivity extends AppCompatActivity {
 
     private MaterialToolbar toolbar;
