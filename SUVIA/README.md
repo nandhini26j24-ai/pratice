@@ -141,15 +141,16 @@ SUVIA/
 cd SUVIA
 gradle assembleDebug
 ```
-The generated APK will be located at:
+The generated APK will be copied automatically to:
 ```text
-SUVIA/app/build/outputs/apk/debug/app-debug.apk
+d:\greatest\apk\SUVIA-debug.apk
 ```
+*(Release builds copy to `d:\greatest\apk\SUVIA-1.0.0.apk`.)*
 
 ### 3. Install on an Android Phone via USB
-- **Option A — File Transfer:** Connect your phone with a USB data cable, select **File Transfer (MTP)**, copy `app-debug.apk` to **Downloads**, tap it in your File Manager, allow **Install unknown apps** if prompted, and tap **Install**.
+- **Option A — File Transfer:** Connect your phone with a USB data cable, select **File Transfer (MTP)**, copy `SUVIA-debug.apk` to **Downloads**, tap it in your File Manager, allow **Install unknown apps** if prompted, and tap **Install**.
 - **Option B — ADB Command:** Enable **Developer options → USB debugging** on your phone, connect via USB, and run:
   ```powershell
   adb devices
-  adb install -r "SUVIA/app/build/outputs/apk/debug/app-debug.apk"
+  adb install -r "d:\greatest\apk\SUVIA-debug.apk"
   ```
