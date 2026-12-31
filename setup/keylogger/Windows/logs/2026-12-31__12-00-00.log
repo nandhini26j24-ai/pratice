@@ -60,3 +60,9 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_save[RSHIFT]'
 git_push
 __screen_[RSHIFT]
 add_languaf[BACKSPACE]ges_selection_,_quiz_history_and_an__about_[CAPSLOCK]S[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]ABOUT_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][CAPSLOCK]bout[CAPSLOCK]_SUVIA[CAPSLOCK]_section.ensure_the_app_works_i[BACKSPACE]offline_withour[BACKSPACE]t_registration.prompt_26_-_git_add_.
+gi_[BACKSPACE]t_cc[BACKSPACE]ommit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplem[BACKSPACE]n[BACKSPACE]mented_se[BACKSPACE]creen[RSHIFT]'
+git_push
+test_ao[BACKSPACE]pp_navigation_[RSHIFT]
+test_navif[BACKSPACE]gation_br[BACKSPACE]etween_the_welcome_screen,home_screen,_categories,proverb_list,deatils,_favourites,quiz_and_settinf[BACKSPACE]hg[BACKSPACE]g[BACKSPACE][BACKSPACE]gs._d[BACKSPACE]fix_navigation_errors.
+prompt_27_-_test_app_functionality[RSHIFT]
+testgit_add_._
