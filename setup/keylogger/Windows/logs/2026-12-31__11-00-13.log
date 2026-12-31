@@ -96,3 +96,8 @@ git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_database[RSHIFT]'
 git_pudh[BACKSPACE][BACKSPACE]sh
 prompt_15_-_connect_the_peoverb_liu[BACKSPACE]st[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]roverb_list_to_[CAPSLOCK]SQL[CAPSLOCK]ite_[RSHIFT]
 load_proverb_from_[CAPSLOCK]S[CAPSLOCK]qli[BACKSPACE][BACKSPACE][BACKSPACE][CAPSLOCK]QL[CAPSLOCK]ite.fliter_by_category_and_open_the_correct_dey[BACKSPACE]tails_screen_when_a_category_a[BACKSPACE]or_provr[BACKSPACE]erb_is_tappes[BACKSPACE]d.git_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_tamil[RSHIFT]'
+git_push
+[LCONTROL]prompt_16_-_addgir[BACKSPACE]t_add_._
+git_commit_-,[BACKSPACE]m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_com[BACKSPACE]nnect[RSHIFT]'
+git_push

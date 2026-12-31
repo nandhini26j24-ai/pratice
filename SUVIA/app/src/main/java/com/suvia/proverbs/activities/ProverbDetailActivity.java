@@ -12,6 +12,7 @@ import com.google.android.material.button.MaterialButton;
 import com.suvia.proverbs.R;
 import com.suvia.proverbs.database.SuviaDbHelper;
 import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.utils.LanguageManager;
 
 /**
  * Displays full details for one proverb: Tamil text, transliteration,
@@ -27,6 +28,7 @@ public class ProverbDetailActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        LanguageManager.applySavedLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_proverb_detail);
 

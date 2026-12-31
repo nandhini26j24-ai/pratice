@@ -17,6 +17,7 @@ import com.suvia.proverbs.fragments.BrowseFragment;
 import com.suvia.proverbs.fragments.FavoritesFragment;
 import com.suvia.proverbs.fragments.HomeFragment;
 import com.suvia.proverbs.fragments.QuizFragment;
+import com.suvia.proverbs.utils.LanguageManager;
 
 /**
  * Main entry activity hosting the top toolbar, fragment container, and bottom navigation.
@@ -34,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        LanguageManager.applySavedLanguage(this);
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         boolean isDark = prefs.getBoolean(KEY_DARK_MODE, false);
         AppCompatDelegate.setDefaultNightMode(

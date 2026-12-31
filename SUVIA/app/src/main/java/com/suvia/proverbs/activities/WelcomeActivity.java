@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.suvia.proverbs.R;
+import com.suvia.proverbs.utils.LanguageManager;
 
 /**
  * Simple welcome screen displaying the SUVIA logo, app name, and Get Started button.
@@ -15,6 +16,7 @@ public class WelcomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        LanguageManager.applySavedLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome);
 

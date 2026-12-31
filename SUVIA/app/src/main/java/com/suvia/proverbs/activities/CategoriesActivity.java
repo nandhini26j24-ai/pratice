@@ -12,6 +12,7 @@ import com.suvia.proverbs.R;
 import com.suvia.proverbs.adapters.CategoryAdapter;
 import com.suvia.proverbs.database.SuviaDbHelper;
 import com.suvia.proverbs.models.Category;
+import com.suvia.proverbs.utils.LanguageManager;
 
 import java.util.List;
 
@@ -25,6 +26,7 @@ public class CategoriesActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        LanguageManager.applySavedLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_categories);
 

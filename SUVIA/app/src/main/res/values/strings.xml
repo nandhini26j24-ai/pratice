@@ -47,4 +47,8 @@
     <string name="action_remove_favorite">Saved ★</string>
     <string name="action_share">Share</string>
     <string name="msg_proverb_not_found">Proverb not found.</string>
+    <string name="setting_language">App Language</string>
+    <string name="setting_language_desc">Choose between English and Tamil</string>
+    <string name="lang_english">English</string>
+    <string name="lang_tamil">தமிழ் (Tamil)</string>
 </resources>
