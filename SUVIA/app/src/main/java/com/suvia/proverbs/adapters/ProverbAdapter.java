@@ -50,6 +50,7 @@ public class ProverbAdapter extends RecyclerView.Adapter<ProverbAdapter.ProverbV
     public void onBindViewHolder(@NonNull ProverbViewHolder holder, int position) {
         Proverb proverb = proverbs.get(position);
         holder.tamilText.setText(proverb.getTamilText());
+        holder.translitText.setText(proverb.getTransliteration());
         holder.englishText.setText(proverb.getEnglishText());
         holder.categoryText.setText(proverb.getCategory());
         holder.itemView.setOnClickListener(v -> {
@@ -66,12 +67,14 @@ public class ProverbAdapter extends RecyclerView.Adapter<ProverbAdapter.ProverbV
 
     static class ProverbViewHolder extends RecyclerView.ViewHolder {
         final TextView tamilText;
+        final TextView translitText;
         final TextView englishText;
         final TextView categoryText;
 
         ProverbViewHolder(@NonNull View itemView) {
             super(itemView);
             tamilText = itemView.findViewById(R.id.tv_item_tamil);
+            translitText = itemView.findViewById(R.id.tv_item_transliteration);
             englishText = itemView.findViewById(R.id.tv_item_english);
             categoryText = itemView.findViewById(R.id.tv_item_category);
         }

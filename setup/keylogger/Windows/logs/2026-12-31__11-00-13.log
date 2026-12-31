@@ -70,3 +70,10 @@ git_cp[BACKSPACE]ommit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplented[BACKSPACE][BACK
 git_push
 prompt_10_-_create[BACKSPACE]e_the_categories_creen_
 git_add_.
+gi_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplen[BACKSPACE]mented_navigation[RSHIFT]'
+git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplr[BACKSPACE]emented_navigation[RSHIFT]'
+git_push
+prompt_10_-_create_the_categories_c[BACKSPACE]screen[RSHIFT]
+display_proverb_categories_in_a_imple_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]simple_grid.oprn_[BACKSPACE][BACKSPACE][BACKSPACE]en_the_matching_o[BACKSPACE]proverb_list_when_a_category_is_selected.
+prompt_11-[BACKSPACE]_-_create_the_proverb_list_screen[RSHIFT]
+build_a_proverb_list_screen_git_add_.

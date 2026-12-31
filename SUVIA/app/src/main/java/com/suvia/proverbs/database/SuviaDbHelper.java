@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Handles SQLite database creation and basic CRUD operations for SUVIA proverbs.
+ * Handles SQLite database creation, seeding, and simple CRUD operations for SUVIA proverbs.
  */
 public class SuviaDbHelper extends SQLiteOpenHelper {
 
@@ -44,6 +44,7 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
                 + COL_FAVORITE + " INTEGER NOT NULL DEFAULT 0"
                 + ")";
         db.execSQL(createTableSql);
+        seedStarterProverbs(db);
     }
 
     @Override
@@ -52,22 +53,60 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+    private void seedStarterProverbs(SQLiteDatabase db) {
+        db.beginTransaction();
+        try {
+            for (Proverb proverb : ProverbSeedData.getStarterProverbs()) {
+                ContentValues values = toContentValues(proverb);
+                db.insert(TABLE_PROVERBS, null, values);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     public long insertProverb(Proverb proverb) {
         SQLiteDatabase db = getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put(COL_TAMIL, proverb.getTamilText());
-        values.put(COL_TRANSLITERATION, proverb.getTransliteration());
-        values.put(COL_ENGLISH, proverb.getEnglishText());
-        values.put(COL_MEANING, proverb.getMeaning());
-        values.put(COL_CATEGORY, proverb.getCategory());
-        values.put(COL_FAVORITE, proverb.isFavorite() ? 1 : 0);
-        return db.insert(TABLE_PROVERBS, null, values);
+        return db.insert(TABLE_PROVERBS, null, toContentValues(proverb));
     }
 
     public List<Proverb> getAllProverbs() {
+        return queryProverbs(null, null);
+    }
+
+    public List<Proverb> getProverbsByCategory(String category) {
+        if (category == null || category.trim().isEmpty() || category.equalsIgnoreCase("All")) {
+            return getAllProverbs();
+        }
+        return queryProverbs(COL_CATEGORY + " = ?", new String[]{category});
+    }
+
+    public List<Proverb> searchProverbs(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return getAllProverbs();
+        }
+        String pattern = "%" + query.trim() + "%";
+        String selection = COL_TAMIL + " LIKE ? OR "
+                + COL_TRANSLITERATION + " LIKE ? OR "
+                + COL_ENGLISH + " LIKE ? OR "
+                + COL_MEANING + " LIKE ? OR "
+                + COL_CATEGORY + " LIKE ?";
+        String[] args = new String[]{pattern, pattern, pattern, pattern, pattern};
+        return queryProverbs(selection, args);
+    }
+
+    public int updateFavorite(int id, boolean isFavorite) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_FAVORITE, isFavorite ? 1 : 0);
+        return db.update(TABLE_PROVERBS, values, COL_ID + " = ?", new String[]{String.valueOf(id)});
+    }
+
+    private List<Proverb> queryProverbs(String selection, String[] selectionArgs) {
         List<Proverb> list = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
-        Cursor cursor = db.query(TABLE_PROVERBS, null, null, null, null, null, COL_ID + " ASC");
+        Cursor cursor = db.query(TABLE_PROVERBS, null, selection, selectionArgs, null, null, COL_ID + " ASC");
         try {
             while (cursor.moveToNext()) {
                 list.add(readProverb(cursor));
@@ -78,11 +117,15 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         return list;
     }
 
-    public int updateFavorite(int id, boolean isFavorite) {
-        SQLiteDatabase db = getWritableDatabase();
+    private ContentValues toContentValues(Proverb proverb) {
         ContentValues values = new ContentValues();
-        values.put(COL_FAVORITE, isFavorite ? 1 : 0);
-        return db.update(TABLE_PROVERBS, values, COL_ID + " = ?", new String[]{String.valueOf(id)});
+        values.put(COL_TAMIL, proverb.getTamilText());
+        values.put(COL_TRANSLITERATION, proverb.getTransliteration());
+        values.put(COL_ENGLISH, proverb.getEnglishText());
+        values.put(COL_MEANING, proverb.getMeaning());
+        values.put(COL_CATEGORY, proverb.getCategory());
+        values.put(COL_FAVORITE, proverb.isFavorite() ? 1 : 0);
+        return values;
     }
 
     private Proverb readProverb(Cursor cursor) {

@@ -37,4 +37,6 @@
     <string name="setting_about_desc">SUVIA v1.0.0 — Offline Tamil &amp; English Proverb Learning</string>
     <string name="browse_filter_category">Category: %1$s</string>
     <string name="browse_filter_search">Search: %1$s</string>
+    <string name="action_clear_filter">Clear</string>
+    <string name="browse_empty_message">No matching proverbs found.</string>
 </resources>
