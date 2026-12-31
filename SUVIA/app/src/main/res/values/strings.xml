@@ -15,4 +15,21 @@
     <string name="welcome_subtitle">Learn timeless Tamil &amp; English proverbs every day</string>
     <string name="welcome_tamil_tagline">பழமொழி பழகு • அறிவை வளர்</string>
     <string name="btn_get_started">Get Started</string>
+    <string name="home_greeting">Welcome back</string>
+    <string name="search_hint">Search Tamil or English proverbs…</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_explore">Explore SUVIA</string>
+    <string name="title_settings">Settings</string>
+    <string name="desc_categories">Browse by topic</string>
+    <string name="desc_favorites">Saved proverbs</string>
+    <string name="desc_quiz">Test your knowledge</string>
+    <string name="desc_settings">Theme &amp; text size</string>
+    <string name="cat_all">All</string>
+    <string name="cat_wisdom">Wisdom</string>
+    <string name="cat_hard_work">Hard Work</string>
+    <string name="cat_patience">Patience</string>
+    <string name="cat_friendship">Friendship</string>
+    <string name="cat_family">Family</string>
+    <string name="cat_education">Education</string>
+    <string name="msg_settings_coming_soon">Settings screen will be connected soon.</string>
 </resources>
