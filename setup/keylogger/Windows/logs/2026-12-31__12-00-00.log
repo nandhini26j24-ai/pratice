@@ -66,3 +66,7 @@ test_ao[BACKSPACE]pp_navigation_[RSHIFT]
 test_navif[BACKSPACE]gation_br[BACKSPACE]etween_the_welcome_screen,home_screen,_categories,proverb_list,deatils,_favourites,quiz_and_settinf[BACKSPACE]hg[BACKSPACE]g[BACKSPACE][BACKSPACE]gs._d[BACKSPACE]fix_navigation_errors.
 prompt_27_-_test_app_functionality[RSHIFT]
 testgit_add_._
+git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_app[RSHIFT]'
+h[BACKSPACE]go[BACKSPACE]it_push
+_search,k[BACKSPACE]languages_switching_,_favourites,quiz_and_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]daily_provern[BACKSPACE]b_and_quizzes.verify_saved_data_after_restarting_the_app.prompt_28_-_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]continue_the_process
+git_add_._
