@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e2f5726] - 2026-12-31 13:25:11 IST
+
+- **Progression**: `79440af` --> `e2f5726`
+- **Old Commit Hash**: `79440af`
+- **New Commit Hash**: `e2f5726`
+- **Timestamp (IST)**: `2026-12-31 13:25:11 IST`
+- **Commit Message**: `docs(apk): update APK README for SUVIA native Android builds`
+
+### Progression Summary
+Replaced legacy Flutter template notes in apk/README.md with SUVIA native Android build instructions.
+Documented exact output paths (apk/SUVIA-debug.apk and apk/SUVIA-1.0.0.apk) and adb install command.
+Recorded successful Gradle 8.5 build status without committing the binary APK artifact.
+
+### Keylogger Report
+Keylogger log files in setup/keylogger/Windows/logs/ were not read or committed.
+Only the staged apk/README.md update is recorded in this commit.
+---
+
 ## [d2a7328] - 2026-12-31 13:25:11 IST
 
 - **Progression**: `c988faf` --> `d2a7328`
