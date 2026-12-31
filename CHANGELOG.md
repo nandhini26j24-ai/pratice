@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d2a7328] - 2026-12-31 13:25:11 IST
+
+- **Progression**: `c988faf` --> `d2a7328`
+- **Old Commit Hash**: `c988faf`
+- **New Commit Hash**: `d2a7328`
+- **Timestamp (IST)**: `2026-12-31 13:25:11 IST`
+- **Commit Message**: `build(gradle): auto-copy debug and release APKs to root apk/ directory`
+
+### Progression Summary
+Configured copyDebugApk and copyReleaseApk tasks in SUVIA/app/build.gradle.
+Automatically copies assembled debug builds to apk/SUVIA-debug.apk and release builds to apk/SUVIA-1.0.0.apk.
+Verified end-to-end with Gradle 8.5 (JDK 17, Android SDK 34) via assembleDebug.
+
+### Keylogger Report
+Keylogger log files in setup/keylogger/Windows/logs/ were not read or committed.
+Only the staged Gradle build configuration change is recorded in this commit.
+---
+
 ## [45c66e1] - 2026-12-31 11:12:00 IST
 
 - **Progression**: `a95a8d8` --> `45c66e1`
