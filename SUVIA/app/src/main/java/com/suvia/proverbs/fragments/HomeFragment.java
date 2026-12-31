@@ -77,16 +77,19 @@ public class HomeFragment extends Fragment {
             return false;
         });
 
-        // Category chips navigate to Browse screen filtered by selected category
+        // Category chips navigate to Browse screen using canonical SQLite category keys
+        // (so filtering works accurately in both English and Tamil UI modes).
+        String[] canonicalCategories = {
+                "All", "Wisdom", "Hard Work", "Patience", "Friendship", "Family", "Education"
+        };
         ChipGroup chipGroup = view.findViewById(R.id.chip_group_categories);
         for (int i = 0; i < chipGroup.getChildCount(); i++) {
             View child = chipGroup.getChildAt(i);
             if (child instanceof Chip) {
-                Chip chip = (Chip) child;
-                chip.setOnClickListener(v -> {
-                    String selectedCategory = chip.getText().toString();
-                    mainActivity.openBrowse(selectedCategory, null);
-                });
+                final String categoryKey = (i < canonicalCategories.length)
+                        ? canonicalCategories[i]
+                        : "All";
+                child.setOnClickListener(v -> mainActivity.openBrowse(categoryKey, null));
             }
         }
 
