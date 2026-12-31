@@ -10,6 +10,7 @@ public class Proverb {
     private String transliteration;
     private String englishText;
     private String meaning;
+    private String exampleUsage;
     private String category;
     private boolean favorite;
 
@@ -21,6 +22,7 @@ public class Proverb {
                    String transliteration,
                    String englishText,
                    String meaning,
+                   String exampleUsage,
                    String category,
                    boolean favorite) {
         this.id = id;
@@ -28,6 +30,7 @@ public class Proverb {
         this.transliteration = transliteration;
         this.englishText = englishText;
         this.meaning = meaning;
+        this.exampleUsage = exampleUsage;
         this.category = category;
         this.favorite = favorite;
     }
@@ -70,6 +73,14 @@ public class Proverb {
 
     public void setMeaning(String meaning) {
         this.meaning = meaning;
+    }
+
+    public String getExampleUsage() {
+        return exampleUsage;
+    }
+
+    public void setExampleUsage(String exampleUsage) {
+        this.exampleUsage = exampleUsage;
     }
 
     public String getCategory() {

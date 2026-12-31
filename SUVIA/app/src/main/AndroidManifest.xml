@@ -29,6 +29,10 @@
         <activity
             android:name=".activities.CategoriesActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".activities.ProverbDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

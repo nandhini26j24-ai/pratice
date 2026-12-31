@@ -1,5 +1,6 @@
 package com.suvia.proverbs.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -9,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.suvia.proverbs.R;
+import com.suvia.proverbs.activities.ProverbDetailActivity;
 import com.suvia.proverbs.adapters.ProverbAdapter;
 import com.suvia.proverbs.database.SuviaDbHelper;
 import com.suvia.proverbs.models.Proverb;
@@ -69,11 +70,11 @@ public class BrowseFragment extends Fragment {
         searchInput = view.findViewById(R.id.et_browse_search);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ProverbAdapter(proverb -> Toast.makeText(
-                requireContext(),
-                proverb.getMeaning(),
-                Toast.LENGTH_LONG
-        ).show());
+        adapter = new ProverbAdapter(proverb -> {
+            Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+            intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, proverb.getId());
+            startActivity(intent);
+        });
         recyclerView.setAdapter(adapter);
 
         view.findViewById(R.id.btn_clear_filter).setOnClickListener(v -> {

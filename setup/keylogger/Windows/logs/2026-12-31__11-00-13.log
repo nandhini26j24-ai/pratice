@@ -77,3 +77,7 @@ prompt_10_-_create_the_categories_c[BACKSPACE]screen[RSHIFT]
 display_proverb_categories_in_a_imple_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]simple_grid.oprn_[BACKSPACE][BACKSPACE][BACKSPACE]en_the_matching_o[BACKSPACE]proverb_list_when_a_category_is_selected.
 prompt_11-[BACKSPACE]_-_create_the_proverb_list_screen[RSHIFT]
 build_a_proverb_list_screen_git_add_.
+git_commit_-,[BACKSPACE]m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_categories[RSHIFT]'
+git_pud[BACKSPACE]sh
+that_display_tamil_and_english_proverbs_clearly.include_a_cimple_a_[BACKSPACE]nd_readal[BACKSPACE]ble_layouts.prompt_12_-_create_the_proverb_list_details[BACKSPACE]__screen[RSHIFT]
+git_p[BACKSPACE]add_.

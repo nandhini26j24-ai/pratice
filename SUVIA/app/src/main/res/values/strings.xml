@@ -39,4 +39,12 @@
     <string name="browse_filter_search">Search: %1$s</string>
     <string name="action_clear_filter">Clear</string>
     <string name="browse_empty_message">No matching proverbs found.</string>
+    <string name="title_proverb_details">Proverb Details</string>
+    <string name="label_english_equivalent">English Equivalent</string>
+    <string name="label_meaning">Meaning</string>
+    <string name="label_example">Example Usage</string>
+    <string name="action_add_favorite">Save Favorite</string>
+    <string name="action_remove_favorite">Saved ★</string>
+    <string name="action_share">Share</string>
+    <string name="msg_proverb_not_found">Proverb not found.</string>
 </resources>
