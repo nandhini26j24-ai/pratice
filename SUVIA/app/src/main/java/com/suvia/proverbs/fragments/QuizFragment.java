@@ -57,6 +57,7 @@ public class QuizFragment extends Fragment {
     private TextView feedbackExplanation;
     private MaterialButton nextButton;
     private TextView finalScoreText;
+    private TextView bestScoreText;
     private TextView recentScoresText;
 
     @Nullable
@@ -85,6 +86,7 @@ public class QuizFragment extends Fragment {
         feedbackExplanation = view.findViewById(R.id.tv_feedback_explanation);
         nextButton = view.findViewById(R.id.btn_quiz_next);
         finalScoreText = view.findViewById(R.id.tv_final_score);
+        bestScoreText = view.findViewById(R.id.tv_best_score);
         recentScoresText = view.findViewById(R.id.tv_recent_scores);
 
         optionButtons = new MaterialButton[]{
@@ -205,13 +207,20 @@ public class QuizFragment extends Fragment {
         resultContainer.setVisibility(View.VISIBLE);
         finalScoreText.setText(getString(R.string.quiz_final_score, score, roundQuestions.size()));
 
+        QuizResult best = dbHelper.getBestQuizResult();
+        if (best != null) {
+            bestScoreText.setText(getString(R.string.quiz_best_score, best.getScore(), best.getTotalQuestions()));
+        } else {
+            bestScoreText.setText(R.string.quiz_best_none);
+        }
+
         List<QuizResult> history = dbHelper.getAllQuizResults();
         if (history.isEmpty()) {
             recentScoresText.setText(R.string.quiz_no_history);
             return;
         }
 
-        SimpleDateFormat fmt = new SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault());
+        SimpleDateFormat fmt = new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault());
         StringBuilder sb = new StringBuilder();
         int limit = Math.min(5, history.size());
         for (int i = 0; i < limit; i++) {

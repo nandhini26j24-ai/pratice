@@ -66,5 +66,7 @@
     <string name="quiz_play_again">Play Again</string>
     <string name="quiz_restart">Restart Quiz</string>
     <string name="quiz_recent_scores">Recent Scores</string>
+    <string name="quiz_best_score">Best Score: %1$d / %2$d</string>
+    <string name="quiz_best_none">Best Score: —</string>
     <string name="quiz_no_history">No saved scores yet. Complete a quiz to track your progress!</string>
 </resources>

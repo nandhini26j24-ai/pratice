@@ -66,5 +66,7 @@
     <string name="quiz_play_again">மீண்டும் விளையாடு</string>
     <string name="quiz_restart">மீண்டும் தொடங்கு</string>
     <string name="quiz_recent_scores">சமீபத்திய மதிப்பெண்கள்</string>
+    <string name="quiz_best_score">சிறந்த மதிப்பெண்: %1$d / %2$d</string>
+    <string name="quiz_best_none">சிறந்த மதிப்பெண்: —</string>
     <string name="quiz_no_history">இன்னும் மதிப்பெண் வரலாறு இல்லை.</string>
 </resources>

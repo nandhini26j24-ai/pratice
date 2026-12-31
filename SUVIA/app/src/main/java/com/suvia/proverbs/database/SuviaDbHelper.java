@@ -345,6 +345,33 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         return list;
     }
 
+    @Nullable
+    public QuizResult getBestQuizResult() {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(
+                TABLE_QUIZ_RESULTS,
+                null,
+                null,
+                null,
+                null,
+                null,
+                COL_QUIZ_SCORE + " DESC, " + COL_QUIZ_COMPLETED_AT + " DESC",
+                "1"
+        );
+        try {
+            if (cursor.moveToFirst()) {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_ID));
+                int score = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_SCORE));
+                int total = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_TOTAL));
+                long completedAt = cursor.getLong(cursor.getColumnIndexOrThrow(COL_QUIZ_COMPLETED_AT));
+                return new QuizResult(id, score, total, completedAt);
+            }
+        } finally {
+            cursor.close();
+        }
+        return null;
+    }
+
     public int clearQuizResults() {
         SQLiteDatabase db = getWritableDatabase();
         return db.delete(TABLE_QUIZ_RESULTS, null, null);

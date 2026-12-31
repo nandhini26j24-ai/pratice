@@ -206,6 +206,13 @@
                         android:textAppearance="@style/TextAppearance.SUVIA.English"
                         android:textStyle="bold" />
 
+                    <TextView
+                        android:id="@+id/tv_best_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/TextAppearance.SUVIA.Category" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_play_again"
                         style="@style/Widget.SUVIA.Button.Primary"
