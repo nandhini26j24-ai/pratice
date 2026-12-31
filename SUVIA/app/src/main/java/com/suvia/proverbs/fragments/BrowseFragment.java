@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -29,8 +30,8 @@ import com.suvia.proverbs.models.Proverb;
 import java.util.List;
 
 /**
- * Loads proverbs from SQLite, supports combined category + search filtering,
- * and opens ProverbDetailActivity when a proverb is tapped.
+ * Loads proverbs from SQLite, supports instant bilingual search + category filtering,
+ * shows result counts, and displays a clear message when no results are found.
  */
 public class BrowseFragment extends Fragment {
 
@@ -44,6 +45,7 @@ public class BrowseFragment extends Fragment {
     private LinearLayout filterBar;
     private TextView filterLabel;
     private EditText searchInput;
+    private ImageButton clearSearchButton;
     private ChipGroup categoryChipGroup;
 
     private String activeCategory = "All";
@@ -76,6 +78,7 @@ public class BrowseFragment extends Fragment {
         filterBar = view.findViewById(R.id.layout_filter_bar);
         filterLabel = view.findViewById(R.id.tv_browse_filter);
         searchInput = view.findViewById(R.id.et_browse_search);
+        clearSearchButton = view.findViewById(R.id.btn_clear_search);
         categoryChipGroup = view.findViewById(R.id.chip_group_browse_categories);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -88,6 +91,8 @@ public class BrowseFragment extends Fragment {
 
         readInitialArguments();
         populateCategoryChips();
+
+        clearSearchButton.setOnClickListener(v -> searchInput.setText(""));
 
         view.findViewById(R.id.btn_clear_filter).setOnClickListener(v -> {
             activeCategory = "All";
@@ -105,6 +110,7 @@ public class BrowseFragment extends Fragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 activeQuery = s.toString().trim();
+                clearSearchButton.setVisibility(activeQuery.isEmpty() ? View.GONE : View.VISIBLE);
                 loadProverbsFromSqlite();
             }
 
@@ -115,6 +121,7 @@ public class BrowseFragment extends Fragment {
 
         if (!activeQuery.isEmpty()) {
             searchInput.setText(activeQuery);
+            searchInput.setSelection(activeQuery.length());
         } else {
             loadProverbsFromSqlite();
         }
@@ -177,14 +184,8 @@ public class BrowseFragment extends Fragment {
         boolean hasCategory = !activeCategory.equalsIgnoreCase("All");
         boolean hasQuery = !activeQuery.isEmpty();
 
-        if (hasCategory && hasQuery) {
-            filterLabel.setText(activeCategory + " • " + getString(R.string.browse_filter_search, activeQuery));
-            filterBar.setVisibility(View.VISIBLE);
-        } else if (hasCategory) {
-            filterLabel.setText(getString(R.string.browse_filter_category, activeCategory));
-            filterBar.setVisibility(View.VISIBLE);
-        } else if (hasQuery) {
-            filterLabel.setText(getString(R.string.browse_filter_search, activeQuery));
+        if (hasCategory || hasQuery) {
+            filterLabel.setText(getString(R.string.search_results_count, proverbs.size()));
             filterBar.setVisibility(View.VISIBLE);
         } else {
             filterBar.setVisibility(View.GONE);
@@ -193,6 +194,11 @@ public class BrowseFragment extends Fragment {
         boolean isEmpty = proverbs.isEmpty();
         recyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         emptyView.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        if (isEmpty) {
+            emptyView.setText(hasQuery
+                    ? getString(R.string.search_no_results, activeQuery)
+                    : getString(R.string.browse_empty_message));
+        }
     }
 
     @Override
