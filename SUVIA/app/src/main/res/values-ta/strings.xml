@@ -34,7 +34,13 @@
     <string name="setting_dark_mode">இருள் பயன்முறை</string>
     <string name="setting_dark_mode_desc">இளம் க்ரீம் மற்றும் அடர் பச்சை தீம் மாற்றுக</string>
     <string name="setting_about">சுவியா பற்றி</string>
-    <string name="setting_about_desc">சுவியா v1.0.0 — ஆஃப்லைன் தமிழ் &amp; ஆங்கிலப் பழமொழி கற்றல்</string>
+    <string name="setting_about_desc">சுவியா v1.0.0 — ஆஃப்லைன் தமிழ் &amp; ஆங்கிலப் பழமொழி கற்றல். இணையமும் பதிவும் தேவையில்லாமல் முழுமையாக ஆஃப்லைனில் இயங்கும்.</string>
+    <string name="setting_quiz_history">வினாடி வினா வரலாறு</string>
+    <string name="action_clear_history">வரலாற்றை நீக்கு</string>
+    <string name="dialog_clear_history_title">வினாடி வினா வரலாற்றை நீக்கவா?</string>
+    <string name="dialog_clear_history_msg">இந்தச் சாதனத்தில் சேமிக்கப்பட்ட அனைத்து மதிப்பெண்களும் நிரந்தரமாக நீக்கப்படும்.</string>
+    <string name="action_cancel">ரத்து</string>
+    <string name="action_clear">நீக்கு</string>
     <string name="browse_filter_category">வகை: %1$s</string>
     <string name="browse_filter_search">தேடல்: %1$s</string>
     <string name="action_clear_filter">நீக்கு</string>

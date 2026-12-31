@@ -34,7 +34,13 @@
     <string name="setting_dark_mode">Dark Mode</string>
     <string name="setting_dark_mode_desc">Switch between light cream and dark green theme</string>
     <string name="setting_about">About SUVIA</string>
-    <string name="setting_about_desc">SUVIA v1.0.0 — Offline Tamil &amp; English Proverb Learning</string>
+    <string name="setting_about_desc">SUVIA v1.0.0 — Offline Tamil &amp; English Proverb Learning. Works completely offline with no account or registration required.</string>
+    <string name="setting_quiz_history">Quiz History</string>
+    <string name="action_clear_history">Clear History</string>
+    <string name="dialog_clear_history_title">Clear Quiz History?</string>
+    <string name="dialog_clear_history_msg">This will permanently remove all saved quiz scores from this device.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
     <string name="browse_filter_category">Category: %1$s</string>
     <string name="browse_filter_search">Search: %1$s</string>
     <string name="action_clear_filter">Clear</string>
