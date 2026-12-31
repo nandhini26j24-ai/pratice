@@ -25,7 +25,7 @@ import java.util.List;
 public class SuviaDbHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "suvia_proverbs.db";
-    public static final int DATABASE_VERSION = 3;
+    public static final int DATABASE_VERSION = 4;
 
     // Categories table
     public static final String TABLE_CATEGORIES = "categories";
@@ -40,6 +40,7 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
     public static final String COL_TAMIL = "tamil_text";
     public static final String COL_TRANSLITERATION = "transliteration";
     public static final String COL_ENGLISH = "english_text";
+    public static final String COL_TAMIL_MEANING = "tamil_meaning";
     public static final String COL_MEANING = "meaning";
     public static final String COL_EXAMPLE = "example_usage";
     public static final String COL_CATEGORY = "category";
@@ -82,6 +83,7 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
                 + COL_TAMIL + " TEXT NOT NULL, "
                 + COL_TRANSLITERATION + " TEXT NOT NULL, "
                 + COL_ENGLISH + " TEXT NOT NULL, "
+                + COL_TAMIL_MEANING + " TEXT DEFAULT '', "
                 + COL_MEANING + " TEXT NOT NULL, "
                 + COL_EXAMPLE + " TEXT DEFAULT '', "
                 + COL_CATEGORY + " TEXT NOT NULL, "
@@ -329,6 +331,7 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         values.put(COL_TAMIL, proverb.getTamilText());
         values.put(COL_TRANSLITERATION, proverb.getTransliteration());
         values.put(COL_ENGLISH, proverb.getEnglishText());
+        values.put(COL_TAMIL_MEANING, proverb.getTamilMeaning());
         values.put(COL_MEANING, proverb.getMeaning());
         values.put(COL_EXAMPLE, proverb.getExampleUsage());
         values.put(COL_CATEGORY, proverb.getCategory());
@@ -341,10 +344,11 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         String tamil = cursor.getString(cursor.getColumnIndexOrThrow(COL_TAMIL));
         String translit = cursor.getString(cursor.getColumnIndexOrThrow(COL_TRANSLITERATION));
         String english = cursor.getString(cursor.getColumnIndexOrThrow(COL_ENGLISH));
+        String tamilMeaning = cursor.getString(cursor.getColumnIndexOrThrow(COL_TAMIL_MEANING));
         String meaning = cursor.getString(cursor.getColumnIndexOrThrow(COL_MEANING));
         String example = cursor.getString(cursor.getColumnIndexOrThrow(COL_EXAMPLE));
         String category = cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORY));
         boolean fav = cursor.getInt(cursor.getColumnIndexOrThrow(COL_FAVORITE)) == 1;
-        return new Proverb(id, tamil, translit, english, meaning, example, category, fav);
+        return new Proverb(id, tamil, translit, english, tamilMeaning, meaning, example, category, fav);
     }
 }

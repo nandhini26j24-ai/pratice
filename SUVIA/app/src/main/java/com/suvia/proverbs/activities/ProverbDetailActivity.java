@@ -47,6 +47,7 @@ public class ProverbDetailActivity extends AppCompatActivity {
         TextView tamilView = findViewById(R.id.tv_detail_tamil);
         TextView translitView = findViewById(R.id.tv_detail_transliteration);
         TextView englishView = findViewById(R.id.tv_detail_english);
+        TextView tamilMeaningView = findViewById(R.id.tv_detail_tamil_meaning);
         TextView meaningView = findViewById(R.id.tv_detail_meaning);
         TextView exampleView = findViewById(R.id.tv_detail_example);
         favoriteButton = findViewById(R.id.btn_detail_favorite);
@@ -56,6 +57,7 @@ public class ProverbDetailActivity extends AppCompatActivity {
         tamilView.setText(proverb.getTamilText());
         translitView.setText(proverb.getTransliteration());
         englishView.setText(proverb.getEnglishText());
+        tamilMeaningView.setText(proverb.getTamilMeaning());
         meaningView.setText(proverb.getMeaning());
         exampleView.setText(proverb.getExampleUsage());
 

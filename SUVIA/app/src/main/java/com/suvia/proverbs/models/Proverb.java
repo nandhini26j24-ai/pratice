@@ -9,6 +9,7 @@ public class Proverb {
     private String tamilText;
     private String transliteration;
     private String englishText;
+    private String tamilMeaning;
     private String meaning;
     private String exampleUsage;
     private String category;
@@ -21,6 +22,7 @@ public class Proverb {
                    String tamilText,
                    String transliteration,
                    String englishText,
+                   String tamilMeaning,
                    String meaning,
                    String exampleUsage,
                    String category,
@@ -29,6 +31,7 @@ public class Proverb {
         this.tamilText = tamilText;
         this.transliteration = transliteration;
         this.englishText = englishText;
+        this.tamilMeaning = tamilMeaning;
         this.meaning = meaning;
         this.exampleUsage = exampleUsage;
         this.category = category;
@@ -65,6 +68,14 @@ public class Proverb {
 
     public void setEnglishText(String englishText) {
         this.englishText = englishText;
+    }
+
+    public String getTamilMeaning() {
+        return tamilMeaning;
+    }
+
+    public void setTamilMeaning(String tamilMeaning) {
+        this.tamilMeaning = tamilMeaning;
     }
 
     public String getMeaning() {
