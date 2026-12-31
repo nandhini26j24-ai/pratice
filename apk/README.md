@@ -1,15 +1,26 @@
 # apk/
 
-Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
+Built APK files for **SUVIA** (`com.suvia.proverbs`) are automatically copied here after a Gradle build.
+
+## Output Locations
+
+- **Debug APK:** `d:\greatest\apk\SUVIA-debug.apk`
+- **Release APK:** `d:\greatest\apk\SUVIA-1.0.0.apk`
+
+## How to Build
 
 ```powershell
-cd ..\Source-Code
-flutter build apk --release
-Copy-Item ..\Source-Code\build\app\outputs\flutter-apk\app-release.apk .\<app_name>-1.0.0.apk
+cd ..\SUVIA
+gradle assembleDebug      # copies -> ..\apk\SUVIA-debug.apk
+gradle assembleRelease    # copies -> ..\apk\SUVIA-1.0.0.apk
 ```
 
-Install on a connected phone with `adb install -r <file>.apk`, or with
-`flutter install` from `Source-Code/`.
+Or open `d:\greatest\SUVIA` in **Android Studio** and click **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 
-Release builds currently use the Flutter debug signing config. Configure a production
-keystore before publishing to a store.
+## Install on a Connected Android Phone
+
+```powershell
+adb install -r "d:\greatest\apk\SUVIA-debug.apk"
+```
+
+> **Status:** `SUVIA-debug.apk` has been built with Gradle 8.5 (JDK 17, Android SDK 34) and is ready to install.
