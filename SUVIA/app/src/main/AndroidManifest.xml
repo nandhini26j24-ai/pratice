@@ -25,6 +25,10 @@
         <activity
             android:name=".activities.SettingsActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".activities.CategoriesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

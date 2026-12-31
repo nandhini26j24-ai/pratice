@@ -1,5 +1,6 @@
 package com.suvia.proverbs.activities;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
@@ -21,6 +22,8 @@ import com.suvia.proverbs.fragments.QuizFragment;
  * Main entry activity hosting the top toolbar, fragment container, and bottom navigation.
  */
 public class MainActivity extends AppCompatActivity {
+
+    public static final String EXTRA_CATEGORY = "extra_category";
 
     private static final String PREFS_NAME = "suvia_prefs";
     private static final String KEY_DARK_MODE = "dark_mode";
@@ -66,8 +69,30 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
-            bottomNav.setSelectedItemId(R.id.nav_home);
+            if (!handleCategoryIntent(getIntent())) {
+                bottomNav.setSelectedItemId(R.id.nav_home);
+            }
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleCategoryIntent(intent);
+    }
+
+    private boolean handleCategoryIntent(@Nullable Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+        String category = intent.getStringExtra(EXTRA_CATEGORY);
+        if (category != null && !category.isEmpty()) {
+            intent.removeExtra(EXTRA_CATEGORY);
+            openBrowse(category, null);
+            return true;
+        }
+        return false;
     }
 
     /**

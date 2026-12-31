@@ -66,3 +66,7 @@ git_push
 [LCONTROL][RSHIFT]
 show_daily_pri[BACKSPACE]overb,_cate[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][CAPSLOCK]V[BACKSPACE]C[CAPSLOCK]ategories,[CAPSLOCK]S[CAPSLOCK]earch,[CAPSLOCK]F[CAPSLOCK]avourites,[CAPSLOCK]Q[CAPSLOCK]uiz_and_settings_on_the_hom_[BACKSPACE]e_screen_[BACKSPACE]._design_a_clean_and_attractib[BACKSPACE]ve_home_screen_.prompt_9_-_com[BACKSPACE]nnect_home_screen_navigation[RSHIFT]
 c[BACKSPACE][CAPSLOCK]C[CAPSLOCK]onnect_each_button_on_the_[CAPSLOCK]SUVIA[CAPSLOCK]_home_screen__to_its_corresponding_screen_._ensure_all_navigation_works_correctly.git_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]git_add_.
+git_cp[BACKSPACE]ommit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplented[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]mented_[CAPSLOCK][CAPSLOCK][CAPSLOCK]UI[CAPSLOCK][RSHIFT]'
+git_push
+prompt_10_-_create[BACKSPACE]e_the_categories_creen_
+git_add_.

@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.suvia.proverbs.R;
+import com.suvia.proverbs.activities.CategoriesActivity;
 import com.suvia.proverbs.activities.MainActivity;
 import com.suvia.proverbs.activities.SettingsActivity;
 
@@ -71,7 +72,7 @@ public class HomeFragment extends Fragment {
 
         // 2x2 Explore cards
         view.findViewById(R.id.card_action_categories).setOnClickListener(v ->
-                mainActivity.openTab(R.id.nav_browse));
+                startActivity(new Intent(requireContext(), CategoriesActivity.class)));
 
         view.findViewById(R.id.card_action_favorites).setOnClickListener(v ->
                 mainActivity.openTab(R.id.nav_favorites));
