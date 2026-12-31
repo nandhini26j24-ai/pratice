@@ -54,4 +54,5 @@
     <string name="search_results_count">%1$d பழமொழிகள் கிடைத்தன</string>
     <string name="search_no_results">\"%1$s\" க்குப் பொருந்தும் பழமொழிகள் கிடைக்கவில்லை.</string>
     <string name="action_clear_search">தேடலை நீக்கு</string>
+    <string name="btn_random_proverb">சீரற்ற பழமொழி</string>
 </resources>

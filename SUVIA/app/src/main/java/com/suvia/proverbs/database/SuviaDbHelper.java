@@ -196,6 +196,23 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         return result.isEmpty() ? null : result.get(0);
     }
 
+    @Nullable
+    public Proverb getRandomProverb() {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM " + TABLE_PROVERBS + " ORDER BY RANDOM() LIMIT 1",
+                null
+        );
+        try {
+            if (cursor.moveToFirst()) {
+                return readProverb(cursor);
+            }
+        } finally {
+            cursor.close();
+        }
+        return null;
+    }
+
     public List<Proverb> getProverbsByCategory(String category) {
         if (category == null || category.trim().isEmpty() || category.equalsIgnoreCase("All")) {
             return getAllProverbs();

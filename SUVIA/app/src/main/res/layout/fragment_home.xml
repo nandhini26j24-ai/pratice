@@ -159,6 +159,14 @@
                         android:layout_weight="1"
                         android:text="@string/title_quiz" />
                 </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_random_proverb"
+                    style="@style/Widget.SUVIA.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/btn_random_proverb" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

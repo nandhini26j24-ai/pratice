@@ -97,6 +97,16 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.btn_home_quiz).setOnClickListener(v ->
                 mainActivity.openTab(R.id.nav_quiz));
 
+        // Random proverb button picks a proverb from SQLite and opens its details screen
+        view.findViewById(R.id.btn_random_proverb).setOnClickListener(v -> {
+            Proverb randomProverb = dbHelper.getRandomProverb();
+            if (randomProverb != null) {
+                Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+                intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, randomProverb.getId());
+                startActivity(intent);
+            }
+        });
+
         // 2x2 Explore cards
         view.findViewById(R.id.card_action_categories).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), CategoriesActivity.class)));
