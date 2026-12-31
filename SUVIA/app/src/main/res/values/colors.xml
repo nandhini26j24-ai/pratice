@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme palette -->
+    <color name="suvia_primary">#1B4D5C</color>
+    <color name="suvia_on_primary">#FFFFFF</color>
+    <color name="suvia_secondary">#C2782E</color>
+    <color name="suvia_on_secondary">#FFFFFF</color>
+    <color name="suvia_background">#FBF8F3</color>
+    <color name="suvia_surface">#FFFFFF</color>
+    <color name="suvia_on_surface">#1E2428</color>
+
+    <!-- Dark theme palette -->
+    <color name="suvia_primary_dark">#7CC4D4</color>
+    <color name="suvia_on_primary_dark">#0D2A33</color>
+    <color name="suvia_secondary_dark">#E8B06E</color>
+    <color name="suvia_on_secondary_dark">#3B2306</color>
+    <color name="suvia_background_dark">#121619</color>
+    <color name="suvia_surface_dark">#1B2227</color>
+    <color name="suvia_on_surface_dark">#ECEFF1</color>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SUVIA</string>
+    <string name="title_home">Home</string>
+    <string name="title_browse">Browse</string>
+    <string name="title_favorites">Favorites</string>
+    <string name="title_quiz">Quiz</string>
+    <string name="home_tagline">Tamil &amp; English Proverb Learning</string>
+    <string name="label_daily_proverb">Proverb of the Day</string>
+    <string name="placeholder_tamil_proverb">அகத்தின் அழகு முகத்தில் தெரியும்</string>
+    <string name="placeholder_english_proverb">The face is the index of the mind.</string>
+    <string name="placeholder_browse">Searchable bilingual proverbs powered by SQLite will appear here in M2–M3.</string>
+    <string name="placeholder_favorites">Your bookmarked proverbs will appear here in M4.</string>
+    <string name="placeholder_quiz">Multiple-choice proverb quizzes and score history will appear here in M5.</string>
+</resources>

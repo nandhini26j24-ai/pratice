@@ -27,3 +27,13 @@ git_pull_origin_main_--allow-unrelated-histories
 pe[BACKSPACE]rompt_2_-_plan_the_app[RSHIFT]
 plan_[CAPSLOCK]A[BACKSPACE]SUVIA[CAPSLOCK]_,_a_tamil_and_enf[BACKSPACE]glish_proverb_learning_app.use_native_[CAPSLOCK]A[CAPSLOCK]ndroid_,_[CAPSLOCK]J[CAPSLOCK]ava,[CAPSLOCK]XML[CAPSLOCK]_and_[CAPSLOCK]SQL[CAPSLOCK]ite.do_not_use_[CAPSLOCK]F[CAPSLOCK]lutter,_dart_or_web_techni[BACKSPACE]ologies.
 git_g[LCONTROL]c[LCONTROL]c[LCONTROL]c[LCONTROL]cgit_add_.
+git_commit_-m_[RSHIFT]'[CAPSLOCK]I[CAPSLOCK]mplemented_plan[RSHIFT]'
+git_push
+
+
+[Window: nandhini26j24-ai/pratice and 4 more pages - Personal - Microsoft? Edge - at 2026-12-31T11:27:39] [LCONTROL]r
+
+[Window: Welcome - D: - Visual Studio Code - at 2026-12-31T11:27:48] prompt_3_-_check_development_tools[RSHIFT]
+chee[BACKSPACE]ck_jab[BACKSPACE]va_[CAPSLOCK]JD[CAPSLOCK]k,[CAPSLOCK]A[CAPSLOCK]ndroid_[CAPSLOCK]SDK[CAPSLOCK]_and_gradle_availability.explain_any_missing_requirements_before_proceesg[BACKSPACE]ding.
+prompt_4_-_create_the_[CAPSLOCK]A[CAPSLOCK]ndroid_project_[RSHIFT]
+create_a_native_android_project_named_[CAPSLOCK]SUVIA_[CAPSLOCK]e[BACKSPACE]with_application_[CAPSLOCK]ID[CAPSLOCK]_com.suvia.prob[BACKSPACE]verbs.use_jab[BACKSPACE]va_and_[CAPSLOCK]XK[BACKSPACE]ML[CAPSLOCK]_layouts.git_add_._

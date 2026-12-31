@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SUVIA" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/suvia_primary</item>
+        <item name="colorOnPrimary">@color/suvia_on_primary</item>
+        <item name="colorSecondary">@color/suvia_secondary</item>
+        <item name="colorOnSecondary">@color/suvia_on_secondary</item>
+        <item name="android:windowBackground">@color/suvia_background</item>
+        <item name="colorSurface">@color/suvia_surface</item>
+        <item name="colorOnSurface">@color/suvia_on_surface</item>
+    </style>
+</resources>
