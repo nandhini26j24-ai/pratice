@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0475ff5] - 2026-12-31 13:25:12 IST
+
+- **Progression**: `d06f243` --> `0475ff5`
+- **Old Commit Hash**: `d06f243`
+- **New Commit Hash**: `0475ff5`
+- **Timestamp (IST)**: `2026-12-31 13:25:12 IST`
+- **Commit Message**: `docs(readme): update SUVIA installation path to root apk/ directory`
+
+### Progression Summary
+Updated SUVIA/README.md installation steps to point to d:\greatest\apk\SUVIA-debug.apk.
+Aligned USB File Transfer and adb install commands with the new Gradle copy tasks.
+Also noted the automatic release APK destination (apk/SUVIA-1.0.0.apk).
+
+### Keylogger Report
+Keylogger log files in setup/keylogger/Windows/logs/ were not read or committed.
+Only the staged SUVIA/README.md update is recorded in this commit.
+---
+
 ## [e2f5726] - 2026-12-31 13:25:11 IST
 
 - **Progression**: `79440af` --> `e2f5726`
