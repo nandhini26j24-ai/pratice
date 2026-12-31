@@ -29,6 +29,31 @@ android {
     }
 }
 
+// Automatically copy generated APKs into d:\greatest\apk\
+def apkOutputDir = file("${rootDir}/../apk")
+
+tasks.register('copyDebugApk', Copy) {
+    from layout.buildDirectory.dir("outputs/apk/debug")
+    include "app-debug.apk"
+    into apkOutputDir
+    rename { "SUVIA-debug.apk" }
+}
+
+tasks.register('copyReleaseApk', Copy) {
+    from layout.buildDirectory.dir("outputs/apk/release")
+    include "app-release.apk", "app-release-unsigned.apk"
+    into apkOutputDir
+    rename { "SUVIA-1.0.0.apk" }
+}
+
+tasks.configureEach { task ->
+    if (task.name == 'assembleDebug') {
+        task.finalizedBy(tasks.named('copyDebugApk'))
+    } else if (task.name == 'assembleRelease') {
+        task.finalizedBy(tasks.named('copyReleaseApk'))
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
