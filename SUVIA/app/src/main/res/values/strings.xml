@@ -12,4 +12,7 @@
     <string name="placeholder_browse">Searchable bilingual proverbs powered by SQLite will appear here in M2–M3.</string>
     <string name="placeholder_favorites">Your bookmarked proverbs will appear here in M4.</string>
     <string name="placeholder_quiz">Multiple-choice proverb quizzes and score history will appear here in M5.</string>
+    <string name="welcome_subtitle">Learn timeless Tamil &amp; English proverbs every day</string>
+    <string name="welcome_tamil_tagline">பழமொழி பழகு • அறிவை வளர்</string>
+    <string name="btn_get_started">Get Started</string>
 </resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Dark green rounded background badge -->
+    <path
+        android:fillColor="#1B5E3A"
+        android:pathData="M24,0h48c13.25,0 24,10.75 24,24v48c0,13.25 -10.75,24 -24,24H24C10.75,96 0,85.25 0,72V24C0,10.75 10.75,0 24,0z" />
+
+    <!-- Cream open book emblem -->
+    <path
+        android:fillColor="#FAF6EE"
+        android:pathData="M48,34c-6,-5 -15,-7 -24,-6v34c9,-1 18,1 24,6c6,-5 15,-7 24,-6V28c-9,-1 -18,1 -24,6z" />
+
+    <!-- Subtle center spine -->
+    <path
+        android:fillColor="#1B5E3A"
+        android:pathData="M47,34h2v34h-2z" />
+
+    <!-- Small leaf accent on top -->
+    <path
+        android:fillColor="#88C9A1"
+        android:pathData="M48,18c5,2 8,7 8,12c-5,-2 -8,-7 -8,-12zM48,18c-5,2 -8,7 -8,12c5,-2 8,-7 8,-12z" />
+</vector>
