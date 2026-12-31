@@ -82,11 +82,19 @@ public class BrowseFragment extends Fragment {
         categoryChipGroup = view.findViewById(R.id.chip_group_browse_categories);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ProverbAdapter(proverb -> {
-            Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
-            intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, proverb.getId());
-            startActivity(intent);
-        });
+        adapter = new ProverbAdapter(
+                proverb -> {
+                    Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+                    intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, proverb.getId());
+                    startActivity(intent);
+                },
+                proverb -> {
+                    boolean newState = !proverb.isFavorite();
+                    proverb.setFavorite(newState);
+                    dbHelper.updateFavorite(proverb.getId(), newState);
+                    adapter.notifyDataSetChanged();
+                }
+        );
         recyclerView.setAdapter(adapter);
 
         readInitialArguments();
