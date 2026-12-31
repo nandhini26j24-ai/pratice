@@ -17,16 +17,20 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.suvia.proverbs.R;
 import com.suvia.proverbs.activities.ProverbDetailActivity;
 import com.suvia.proverbs.adapters.ProverbAdapter;
 import com.suvia.proverbs.database.SuviaDbHelper;
+import com.suvia.proverbs.models.Category;
 import com.suvia.proverbs.models.Proverb;
 
 import java.util.List;
 
 /**
- * Displays a searchable, readable list of Tamil and English proverbs loaded from SQLite.
+ * Loads proverbs from SQLite, supports combined category + search filtering,
+ * and opens ProverbDetailActivity when a proverb is tapped.
  */
 public class BrowseFragment extends Fragment {
 
@@ -40,6 +44,10 @@ public class BrowseFragment extends Fragment {
     private LinearLayout filterBar;
     private TextView filterLabel;
     private EditText searchInput;
+    private ChipGroup categoryChipGroup;
+
+    private String activeCategory = "All";
+    private String activeQuery = "";
 
     public static BrowseFragment newInstance(@Nullable String category, @Nullable String query) {
         BrowseFragment fragment = new BrowseFragment();
@@ -68,6 +76,7 @@ public class BrowseFragment extends Fragment {
         filterBar = view.findViewById(R.id.layout_filter_bar);
         filterLabel = view.findViewById(R.id.tv_browse_filter);
         searchInput = view.findViewById(R.id.et_browse_search);
+        categoryChipGroup = view.findViewById(R.id.chip_group_browse_categories);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new ProverbAdapter(proverb -> {
@@ -77,10 +86,15 @@ public class BrowseFragment extends Fragment {
         });
         recyclerView.setAdapter(adapter);
 
+        readInitialArguments();
+        populateCategoryChips();
+
         view.findViewById(R.id.btn_clear_filter).setOnClickListener(v -> {
+            activeCategory = "All";
+            activeQuery = "";
             searchInput.setText("");
-            filterBar.setVisibility(View.GONE);
-            updateList(dbHelper.getAllProverbs());
+            selectCategoryChip("All");
+            loadProverbsFromSqlite();
         });
 
         searchInput.addTextChangedListener(new TextWatcher() {
@@ -90,15 +104,8 @@ public class BrowseFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String text = s.toString().trim();
-                if (text.isEmpty()) {
-                    filterBar.setVisibility(View.GONE);
-                    updateList(dbHelper.getAllProverbs());
-                } else {
-                    filterLabel.setText(getString(R.string.browse_filter_search, text));
-                    filterBar.setVisibility(View.VISIBLE);
-                    updateList(dbHelper.searchProverbs(text));
-                }
+                activeQuery = s.toString().trim();
+                loadProverbsFromSqlite();
             }
 
             @Override
@@ -106,32 +113,83 @@ public class BrowseFragment extends Fragment {
             }
         });
 
-        applyInitialArguments();
+        if (!activeQuery.isEmpty()) {
+            searchInput.setText(activeQuery);
+        } else {
+            loadProverbsFromSqlite();
+        }
     }
 
-    private void applyInitialArguments() {
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (dbHelper != null) {
+            loadProverbsFromSqlite();
+        }
+    }
+
+    private void readInitialArguments() {
         Bundle args = getArguments();
         if (args == null) {
-            updateList(dbHelper.getAllProverbs());
             return;
         }
-
         String category = args.getString(ARG_CATEGORY);
         String query = args.getString(ARG_QUERY);
-
-        if (category != null && !category.isEmpty() && !category.equalsIgnoreCase("All")) {
-            filterLabel.setText(getString(R.string.browse_filter_category, category));
-            filterBar.setVisibility(View.VISIBLE);
-            updateList(dbHelper.getProverbsByCategory(category));
-        } else if (query != null && !query.isEmpty()) {
-            searchInput.setText(query);
-        } else {
-            updateList(dbHelper.getAllProverbs());
+        if (category != null && !category.trim().isEmpty()) {
+            activeCategory = category.trim();
+        }
+        if (query != null && !query.trim().isEmpty()) {
+            activeQuery = query.trim();
         }
     }
 
-    private void updateList(List<Proverb> proverbs) {
+    private void populateCategoryChips() {
+        categoryChipGroup.removeAllViews();
+        List<Category> categories = dbHelper.getAllCategories();
+
+        for (Category category : categories) {
+            Chip chip = new Chip(requireContext());
+            chip.setText(category.getName());
+            chip.setCheckable(true);
+            chip.setChecked(category.getName().equalsIgnoreCase(activeCategory));
+            chip.setOnClickListener(v -> {
+                activeCategory = category.getName();
+                loadProverbsFromSqlite();
+            });
+            categoryChipGroup.addView(chip);
+        }
+    }
+
+    private void selectCategoryChip(String targetCategory) {
+        for (int i = 0; i < categoryChipGroup.getChildCount(); i++) {
+            View child = categoryChipGroup.getChildAt(i);
+            if (child instanceof Chip) {
+                Chip chip = (Chip) child;
+                chip.setChecked(chip.getText().toString().equalsIgnoreCase(targetCategory));
+            }
+        }
+    }
+
+    private void loadProverbsFromSqlite() {
+        List<Proverb> proverbs = dbHelper.getFilteredProverbs(activeCategory, activeQuery);
         adapter.setProverbs(proverbs);
+
+        boolean hasCategory = !activeCategory.equalsIgnoreCase("All");
+        boolean hasQuery = !activeQuery.isEmpty();
+
+        if (hasCategory && hasQuery) {
+            filterLabel.setText(activeCategory + " • " + getString(R.string.browse_filter_search, activeQuery));
+            filterBar.setVisibility(View.VISIBLE);
+        } else if (hasCategory) {
+            filterLabel.setText(getString(R.string.browse_filter_category, activeCategory));
+            filterBar.setVisibility(View.VISIBLE);
+        } else if (hasQuery) {
+            filterLabel.setText(getString(R.string.browse_filter_search, activeQuery));
+            filterBar.setVisibility(View.VISIBLE);
+        } else {
+            filterBar.setVisibility(View.GONE);
+        }
+
         boolean isEmpty = proverbs.isEmpty();
         recyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         emptyView.setVisibility(isEmpty ? View.VISIBLE : View.GONE);

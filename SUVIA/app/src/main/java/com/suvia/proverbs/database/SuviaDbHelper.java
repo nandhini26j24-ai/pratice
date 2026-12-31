@@ -204,16 +204,39 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
     }
 
     public List<Proverb> searchProverbs(String query) {
-        if (query == null || query.trim().isEmpty()) {
+        return getFilteredProverbs("All", query);
+    }
+
+    /**
+     * Loads proverbs from SQLite filtered by optional category and search query.
+     */
+    public List<Proverb> getFilteredProverbs(@Nullable String category, @Nullable String query) {
+        boolean hasCategory = category != null
+                && !category.trim().isEmpty()
+                && !category.equalsIgnoreCase("All");
+        boolean hasQuery = query != null && !query.trim().isEmpty();
+
+        if (!hasCategory && !hasQuery) {
             return getAllProverbs();
         }
+        if (hasCategory && !hasQuery) {
+            return getProverbsByCategory(category.trim());
+        }
+
         String pattern = "%" + query.trim() + "%";
-        String selection = COL_TAMIL + " LIKE ? OR "
+        String searchClause = "(" + COL_TAMIL + " LIKE ? OR "
                 + COL_TRANSLITERATION + " LIKE ? OR "
                 + COL_ENGLISH + " LIKE ? OR "
+                + COL_TAMIL_MEANING + " LIKE ? OR "
                 + COL_MEANING + " LIKE ? OR "
-                + COL_CATEGORY + " LIKE ?";
-        String[] args = new String[]{pattern, pattern, pattern, pattern, pattern};
+                + COL_CATEGORY + " LIKE ?)";
+
+        if (!hasCategory) {
+            return queryProverbs(searchClause, new String[]{pattern, pattern, pattern, pattern, pattern, pattern});
+        }
+
+        String selection = COL_CATEGORY + " = ? AND " + searchClause;
+        String[] args = new String[]{category.trim(), pattern, pattern, pattern, pattern, pattern, pattern};
         return queryProverbs(selection, args);
     }
 
