@@ -8,19 +8,33 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
 
+import com.suvia.proverbs.models.Category;
 import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.models.QuizResult;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Handles SQLite database creation, seeding, and simple CRUD operations for SUVIA proverbs.
+ * SQLiteOpenHelper for SUVIA storing:
+ * 1. categories
+ * 2. proverbs
+ * 3. favourites
+ * 4. quiz_results
  */
 public class SuviaDbHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "suvia_proverbs.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
+    // Categories table
+    public static final String TABLE_CATEGORIES = "categories";
+    public static final String COL_CAT_ID = "id";
+    public static final String COL_CAT_NAME = "name";
+    public static final String COL_CAT_TAMIL = "tamil_name";
+    public static final String COL_CAT_SUBTITLE = "subtitle";
+
+    // Proverbs table
     public static final String TABLE_PROVERBS = "proverbs";
     public static final String COL_ID = "id";
     public static final String COL_TAMIL = "tamil_text";
@@ -31,13 +45,39 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
     public static final String COL_CATEGORY = "category";
     public static final String COL_FAVORITE = "is_favorite";
 
+    // Favourites table
+    public static final String TABLE_FAVOURITES = "favourites";
+    public static final String COL_FAV_ID = "id";
+    public static final String COL_FAV_PROVERB_ID = "proverb_id";
+    public static final String COL_FAV_SAVED_AT = "saved_at";
+
+    // Quiz results table
+    public static final String TABLE_QUIZ_RESULTS = "quiz_results";
+    public static final String COL_QUIZ_ID = "id";
+    public static final String COL_QUIZ_SCORE = "score";
+    public static final String COL_QUIZ_TOTAL = "total_questions";
+    public static final String COL_QUIZ_COMPLETED_AT = "completed_at";
+
     public SuviaDbHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
     @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
     public void onCreate(SQLiteDatabase db) {
-        String createTableSql = "CREATE TABLE " + TABLE_PROVERBS + " ("
+        db.execSQL("CREATE TABLE " + TABLE_CATEGORIES + " ("
+                + COL_CAT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_CAT_NAME + " TEXT NOT NULL UNIQUE, "
+                + COL_CAT_TAMIL + " TEXT NOT NULL, "
+                + COL_CAT_SUBTITLE + " TEXT DEFAULT ''"
+                + ")");
+
+        db.execSQL("CREATE TABLE " + TABLE_PROVERBS + " ("
                 + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + COL_TAMIL + " TEXT NOT NULL, "
                 + COL_TRANSLITERATION + " TEXT NOT NULL, "
@@ -46,15 +86,52 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
                 + COL_EXAMPLE + " TEXT DEFAULT '', "
                 + COL_CATEGORY + " TEXT NOT NULL, "
                 + COL_FAVORITE + " INTEGER NOT NULL DEFAULT 0"
-                + ")";
-        db.execSQL(createTableSql);
+                + ")");
+
+        db.execSQL("CREATE TABLE " + TABLE_FAVOURITES + " ("
+                + COL_FAV_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_FAV_PROVERB_ID + " INTEGER NOT NULL UNIQUE, "
+                + COL_FAV_SAVED_AT + " INTEGER NOT NULL, "
+                + "FOREIGN KEY(" + COL_FAV_PROVERB_ID + ") REFERENCES "
+                + TABLE_PROVERBS + "(" + COL_ID + ") ON DELETE CASCADE"
+                + ")");
+
+        db.execSQL("CREATE TABLE " + TABLE_QUIZ_RESULTS + " ("
+                + COL_QUIZ_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_QUIZ_SCORE + " INTEGER NOT NULL, "
+                + COL_QUIZ_TOTAL + " INTEGER NOT NULL, "
+                + COL_QUIZ_COMPLETED_AT + " INTEGER NOT NULL"
+                + ")");
+
+        db.execSQL("CREATE INDEX idx_proverbs_category ON " + TABLE_PROVERBS + "(" + COL_CATEGORY + ")");
+
+        seedCategories(db);
         seedStarterProverbs(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_FAVOURITES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_QUIZ_RESULTS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PROVERBS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CATEGORIES);
         onCreate(db);
+    }
+
+    private void seedCategories(SQLiteDatabase db) {
+        db.beginTransaction();
+        try {
+            insertCategoryInternal(db, new Category("All", "அனைத்தும்", "Explore all proverbs"));
+            insertCategoryInternal(db, new Category("Wisdom", "அறிவு", "Life lessons & insight"));
+            insertCategoryInternal(db, new Category("Hard Work", "உழைப்பு", "Effort & perseverance"));
+            insertCategoryInternal(db, new Category("Patience", "பொறுமை", "Calmness & timing"));
+            insertCategoryInternal(db, new Category("Friendship", "நட்பு", "Trust & companionship"));
+            insertCategoryInternal(db, new Category("Family", "குடும்பம்", "Love & unity"));
+            insertCategoryInternal(db, new Category("Education", "கல்வி", "Learning & growth"));
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 
     private void seedStarterProverbs(SQLiteDatabase db) {
@@ -68,6 +145,39 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
             db.endTransaction();
         }
     }
+
+    // ---------- Categories ----------
+
+    private long insertCategoryInternal(SQLiteDatabase db, Category category) {
+        ContentValues values = new ContentValues();
+        values.put(COL_CAT_NAME, category.getName());
+        values.put(COL_CAT_TAMIL, category.getTamilName());
+        values.put(COL_CAT_SUBTITLE, category.getSubtitle());
+        return db.insertWithOnConflict(TABLE_CATEGORIES, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    public long insertCategory(Category category) {
+        return insertCategoryInternal(getWritableDatabase(), category);
+    }
+
+    public List<Category> getAllCategories() {
+        List<Category> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_CATEGORIES, null, null, null, null, null, COL_CAT_ID + " ASC");
+        try {
+            while (cursor.moveToNext()) {
+                String name = cursor.getString(cursor.getColumnIndexOrThrow(COL_CAT_NAME));
+                String tamil = cursor.getString(cursor.getColumnIndexOrThrow(COL_CAT_TAMIL));
+                String subtitle = cursor.getString(cursor.getColumnIndexOrThrow(COL_CAT_SUBTITLE));
+                list.add(new Category(name, tamil, subtitle));
+            }
+        } finally {
+            cursor.close();
+        }
+        return list;
+    }
+
+    // ---------- Proverbs ----------
 
     public long insertProverb(Proverb proverb) {
         SQLiteDatabase db = getWritableDatabase();
@@ -91,10 +201,6 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         return queryProverbs(COL_CATEGORY + " = ?", new String[]{category});
     }
 
-    public List<Proverb> getFavoriteProverbs() {
-        return queryProverbs(COL_FAVORITE + " = ?", new String[]{"1"});
-    }
-
     public List<Proverb> searchProverbs(String query) {
         if (query == null || query.trim().isEmpty()) {
             return getAllProverbs();
@@ -109,12 +215,100 @@ public class SuviaDbHelper extends SQLiteOpenHelper {
         return queryProverbs(selection, args);
     }
 
-    public int updateFavorite(int id, boolean isFavorite) {
+    // ---------- Favourites ----------
+
+    public void addFavorite(int proverbId) {
+        updateFavorite(proverbId, true);
+    }
+
+    public void removeFavorite(int proverbId) {
+        updateFavorite(proverbId, false);
+    }
+
+    public int updateFavorite(int proverbId, boolean isFavorite) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues flagValues = new ContentValues();
+        flagValues.put(COL_FAVORITE, isFavorite ? 1 : 0);
+
+        int rows;
+        db.beginTransaction();
+        try {
+            rows = db.update(TABLE_PROVERBS, flagValues, COL_ID + " = ?", new String[]{String.valueOf(proverbId)});
+            if (isFavorite) {
+                ContentValues favValues = new ContentValues();
+                favValues.put(COL_FAV_PROVERB_ID, proverbId);
+                favValues.put(COL_FAV_SAVED_AT, System.currentTimeMillis());
+                db.insertWithOnConflict(TABLE_FAVOURITES, null, favValues, SQLiteDatabase.CONFLICT_REPLACE);
+            } else {
+                db.delete(TABLE_FAVOURITES, COL_FAV_PROVERB_ID + " = ?", new String[]{String.valueOf(proverbId)});
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+        return rows;
+    }
+
+    public List<Proverb> getFavoriteProverbs() {
+        List<Proverb> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT p.* FROM " + TABLE_PROVERBS + " p "
+                + "INNER JOIN " + TABLE_FAVOURITES + " f ON p." + COL_ID + " = f." + COL_FAV_PROVERB_ID + " "
+                + "ORDER BY f." + COL_FAV_SAVED_AT + " DESC";
+        Cursor cursor = db.rawQuery(sql, null);
+        try {
+            while (cursor.moveToNext()) {
+                list.add(readProverb(cursor));
+            }
+        } finally {
+            cursor.close();
+        }
+        return list;
+    }
+
+    // ---------- Quiz Results ----------
+
+    public long insertQuizResult(int score, int totalQuestions) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put(COL_FAVORITE, isFavorite ? 1 : 0);
-        return db.update(TABLE_PROVERBS, values, COL_ID + " = ?", new String[]{String.valueOf(id)});
+        values.put(COL_QUIZ_SCORE, score);
+        values.put(COL_QUIZ_TOTAL, totalQuestions);
+        values.put(COL_QUIZ_COMPLETED_AT, System.currentTimeMillis());
+        return db.insert(TABLE_QUIZ_RESULTS, null, values);
     }
+
+    public List<QuizResult> getAllQuizResults() {
+        List<QuizResult> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(
+                TABLE_QUIZ_RESULTS,
+                null,
+                null,
+                null,
+                null,
+                null,
+                COL_QUIZ_COMPLETED_AT + " DESC"
+        );
+        try {
+            while (cursor.moveToNext()) {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_ID));
+                int score = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_SCORE));
+                int total = cursor.getInt(cursor.getColumnIndexOrThrow(COL_QUIZ_TOTAL));
+                long completedAt = cursor.getLong(cursor.getColumnIndexOrThrow(COL_QUIZ_COMPLETED_AT));
+                list.add(new QuizResult(id, score, total, completedAt));
+            }
+        } finally {
+            cursor.close();
+        }
+        return list;
+    }
+
+    public int clearQuizResults() {
+        SQLiteDatabase db = getWritableDatabase();
+        return db.delete(TABLE_QUIZ_RESULTS, null, null);
+    }
+
+    // ---------- Internal Helpers ----------
 
     private List<Proverb> queryProverbs(String selection, String[] selectionArgs) {
         List<Proverb> list = new ArrayList<>();
